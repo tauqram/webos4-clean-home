@@ -11,6 +11,8 @@ until lun luna://com.webos.applicationManager/running '{}' | grep -q returnValue
   sleep 3; n=$((n+3)); [ $n -gt 240 ] && { log "boot: SAM never answered"; exit 0; }
 done
 sleep 2
+# LG Home mode (lghome.sh): LG's Home stays, only the privacy / ad / telemetry items run; nothing visible at boot (no cover, no compositor restart, no Home swap)
+[ -e "$STATE/lghome" ] && { log "boot: LG Home mode"; exec sh "$D/lghome.sh" boot; }
 # what the TV came up on (LG starts on the last input): "Settings -> Power & timers -> When the TV turns on, go to" may send it back there once our Home is up
 FG0=$(lun luna://com.webos.applicationManager/getForegroundAppInfo '{}' | sed -n 's/.*"appId" *: *"\([^"]*\)".*/\1/p' | head -1)
 # our own start-up screen over LG's Home (only when LG's Home is what would show); home-on.sh removes it the moment our Home is ready

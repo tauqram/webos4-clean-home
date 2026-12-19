@@ -1,5 +1,15 @@
 [
   {
+    "v": "2026.12.19.1",
+    "date": "2026-12-19",
+    "title": "Nouveau : garder l'accueil LG, sans pubs ni pistage",
+    "notes": [
+      "Nouveau mode « accueil LG » : la télé garde son interface d'origine, et on applique seulement le blocage des pubs, du pistage et de l'envoi de données, plus le blocage des mises à jour du système.",
+      "Pensé pour une télé qu'on éteint complètement à chaque fois (Démarrage rapide coupé) : rien ne change à l'écran au démarrage, pas d'écran noir et pas de changement d'accueil.",
+      "Ce mode n'a pas encore été essayé sur une vraie télé."
+    ]
+  },
+  {
     "v": "2026.11.06.34",
     "date": "2026-11-11",
     "title": "Veille : la vraie cause du retour à l'accueil",

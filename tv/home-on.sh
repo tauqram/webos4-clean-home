@@ -4,6 +4,8 @@
 # The launcher code is served from a tmpfs copy (see ram_sync in common.sh); if that copy cannot be made the flash copy is used.
 . /media/developer/tv-debloat/common.sh
 [ -e "$D/DISABLE" ] && { echo "DISABLE flag present"; exit 0; }
+# LG Home mode (lghome.sh): the owner chose LG's own Home; `sh lghome.sh off` brings ours back. Exit 1 so boot.sh / callers do not take it for success.
+[ -e "$STATE/lghome" ] && { echo "LG Home mode is on (sh lghome.sh off to use our Home)"; exit 1; }
 [ -f "$D/launcher/index.html" ] || { echo "no launcher files"; exit 1; }
 is_mounted $HOME_EXE && { echo "launcher already active"; exit 0; }
 api_start; sleep 1

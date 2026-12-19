@@ -26,6 +26,12 @@ want() { # id -> on|off
 wanted() { for i in $ALL; do [ "$(want $i)" = on ] && echo $i; done; }
 if [ -n "$*" ]; then ITEMS=$*; elif [ "$ACTION" = apply ] || [ "$ACTION" = sweep ]; then ITEMS=$(wanted | tr '\n' ' '); else ITEMS=$ALL; fi
 
+# LG Home mode (lghome.sh, flag state/lghome): LG's own Home stays, so the items that only make sense with our Home are never applied (admanager: LG's Home needs that service)
+if [ -e "$STATE/lghome" ] && { [ "$ACTION" = apply ] || [ "$ACTION" = sweep ]; }; then
+  SKIP=" $(sh "$D/lghome.sh" skip) "
+  ITEMS=$(for i in $ITEMS; do case $SKIP in *" $i "*) ;; *) echo $i;; esac; done | tr '\n' ' ')
+fi
+
 if [ -n "$PHASE" ]; then
   ITEMS=$(for i in $ITEMS; do
     case $i in cursorclear|qspatch) [ "$PHASE" = early ] && echo $i;; *) [ "$PHASE" = late ] && echo $i;; esac
